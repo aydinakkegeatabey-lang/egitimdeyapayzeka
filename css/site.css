@@ -97,11 +97,23 @@ li::marker { color: var(--soluk); }
   position: sticky; top: 0; z-index: 10;
 }
 .ust-ic { display: flex; align-items: center; gap: 24px; min-height: 66px; flex-wrap: wrap; }
-.marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-right: auto; padding: 8px 0; }
+.marka-grup { display: flex; align-items: center; gap: 14px; margin-right: auto; }
+.marka { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; padding: 8px 0; }
 .marka-logo { width: 40px; height: 40px; object-fit: contain; border-radius: 9px; flex-shrink: 0; }
-.alt-baslik-satir { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.marka-logo.genis { width: auto; height: 46px; border-radius: 0; }
+/* Ortak girişim: sponsor logosu, marka logosunun yanında ince bir çizgiyle ayrılır */
+.sponsor { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.sponsor::before { content: ""; width: 1px; height: 34px; background: var(--cizgi-koyu); }
+.sponsor img { height: 50px; width: auto; display: block; }
+.sponsor[hidden] { display: none; }
+.alt-baslik-satir { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
 .alt-logo { width: 28px; height: 28px; object-fit: contain; border-radius: 7px; flex-shrink: 0; }
+.alt-logo.genis { width: auto; height: 44px; border-radius: 0; margin-right: 4px; }
+.alt-sponsor { margin-right: 10px; }
+.alt-sponsor::before { background: rgba(255, 255, 255, .28); }
+.alt-sponsor img { height: 46px; background: #fff; border-radius: 50%; padding: 3px; }
 .marka-yazi { display: flex; flex-direction: column; line-height: 1.2; }
+.marka-yazi[hidden] { display: none; }
 .marka-yazi strong { font-family: var(--serif); font-size: 1.12rem; font-weight: 650; }
 .marka-yazi small { font-size: .74rem; color: var(--soluk); letter-spacing: .02em; }
 .menu { display: flex; gap: 4px; }
@@ -556,6 +568,11 @@ details.ayrinti summary { font-weight: 600; cursor: pointer; margin-bottom: 10px
   .menu a { padding: 10px 11px; }
 }
 @media (max-width: 560px) {
+  .marka-grup { gap: 10px; }
+  .marka-logo.genis { height: 38px; }
+  .sponsor { gap: 10px; }
+  .sponsor::before { height: 28px; }
+  .sponsor img { height: 42px; }
   body { font-size: 16px; }
   .kap { width: calc(100% - 32px); }
   .defter-ic { padding: 40px 0 36px; }

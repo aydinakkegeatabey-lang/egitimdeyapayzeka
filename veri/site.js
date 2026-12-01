@@ -4,6 +4,11 @@ window.SITE = {
   "ad": "Öğretmenin Yapay Zekâ Rehberi",
   "okul": "Özel Ege Atabey Okulları Dijital",
   "logo": "assets/ikon.svg",
+  "markaAd": "egitimdeyapayzeka.tr",
+  "markaLogo": "assets/marka/eyz-logo.webp",
+  "markaLogoKoyu": "assets/marka/eyz-logo-beyaz.webp",
+  "sponsorAd": "Özel Ege Atabey Eğitim Kurumları",
+  "sponsorLogo": "assets/marka/atabey-logo.webp",
   "paylasimGorsel": "assets/og-banner.png",
   "siniflar": [
     "1.",

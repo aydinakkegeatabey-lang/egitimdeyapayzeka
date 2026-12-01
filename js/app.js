@@ -729,8 +729,16 @@
     document.getElementById('alt-not').textContent = (G.altNot && G.altNot.trim()) ? G.altNot : varsayilanAltNot;
     var l = document.getElementById('marka-logo');
     var logoYol = S.logo === 'yok' ? '' : (S.logo || 'assets/ikon.svg');
+    // Yatay marka logosu varsa (egitimdeyapayzeka.tr) kare ikonun ve site adı yazısının yerini alır.
+    var genisLogo = S.markaLogo || '';
     if (l) {
-      if (logoYol) {
+      if (genisLogo) {
+        l.src = genisLogo;
+        l.alt = S.markaAd || S.ad || '';
+        l.classList.add('genis');
+        l.hidden = false;
+        document.querySelector('.marka-yazi').hidden = true;
+      } else if (logoYol) {
         l.src = logoYol;
         l.hidden = false;
       } else {
@@ -739,13 +747,29 @@
     }
     var altLogo = document.getElementById('alt-logo');
     if (altLogo) {
-      if (logoYol) {
+      var altGenis = S.markaLogoKoyu || '';
+      if (altGenis) {
+        altLogo.src = altGenis;
+        altLogo.alt = S.markaAd || S.ad || '';
+        altLogo.classList.add('genis');
+        altLogo.hidden = false;
+      } else if (logoYol) {
         altLogo.src = logoYol;
         altLogo.hidden = false;
       } else {
         altLogo.hidden = true;
       }
     }
+    ['ust', 'alt'].forEach(function (yer) {
+      var kutu = document.getElementById(yer + '-sponsor');
+      if (!kutu) return;
+      kutu.hidden = !S.sponsorLogo;
+      if (!S.sponsorLogo) return;
+      var img = document.getElementById(yer + '-sponsor-logo');
+      img.src = S.sponsorLogo;
+      img.alt = S.sponsorAd || '';
+      kutu.title = S.sponsorAd || '';
+    });
     var evren = document.querySelector('canvas.ai-evren');
     if (evren) evren.style.display = acikMi(G.aiArkaplan) ? '' : 'none';
   }

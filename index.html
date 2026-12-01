@@ -36,25 +36,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,650&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=20261112b">
+  <link rel="stylesheet" href="css/site.css?v=20261201a">
   <!-- Renkler ve yazı tipi: veri/tema.js (yönetim panelindeki Tema bölümünden değişir) -->
-  <script src="veri/site.js?v=20261112b"></script>
-  <script src="veri/tema.js?v=20261112b"></script>
-  <script src="js/tema.js?v=20261112b"></script>
-  <script src="js/ikonlar.js?v=20261112b"></script>
+  <script src="veri/site.js?v=20261201a"></script>
+  <script src="veri/tema.js?v=20261201a"></script>
+  <script src="js/tema.js?v=20261201a"></script>
+  <script src="js/ikonlar.js?v=20261201a"></script>
 </head>
 <body>
   <a class="atla" href="#ana">İçeriğe geç</a>
 
   <header class="ust">
     <div class="kap ust-ic">
-      <a class="marka" href="#/" data-duzen="ust-marka" data-duzen-ad="Logo ve Kurum / Site Adı">
-        <img id="marka-logo" class="marka-logo" src="assets/ikon.svg" alt="">
-        <span class="marka-yazi">
-          <strong id="marka-ad"></strong>
-          <small id="marka-okul"></small>
-        </span>
-      </a>
+      <div class="marka-grup" data-duzen="ust-marka" data-duzen-ad="Logo ve Kurum / Site Adı">
+        <a class="marka" href="#/">
+          <img id="marka-logo" class="marka-logo" src="assets/ikon.svg" alt="">
+          <span class="marka-yazi">
+            <strong id="marka-ad"></strong>
+            <small id="marka-okul"></small>
+          </span>
+        </a>
+        <span class="sponsor" id="ust-sponsor" hidden><img id="ust-sponsor-logo" alt=""></span>
+      </div>
       <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
       <nav id="ana-menu" class="menu" aria-label="Ana menü" data-duzen="ust-menu" data-duzen-ad="Üst Menü Bağlantıları">
         <a href="#/" data-nav="gorev">Görevler</a>
@@ -73,6 +76,7 @@
       <div>
         <div class="alt-baslik-satir">
           <img id="alt-logo" class="alt-logo" src="assets/ikon.svg" alt="">
+          <span class="sponsor alt-sponsor" id="alt-sponsor" hidden><img id="alt-sponsor-logo" alt=""></span>
           <strong id="alt-okul"></strong>
         </div>
         <p id="alt-not"></p>
@@ -83,10 +87,10 @@
 
   <div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
 
-  <script src="veri/araclar.js?v=20261112b"></script>
-  <script src="veri/gorseller.js?v=20261112b"></script>
-  <script src="veri/gorevler.js?v=20261112b"></script>
-  <script src="veri/rehber.js?v=20261112b"></script>
-  <script src="js/app.js?v=20261112b"></script>
+  <script src="veri/araclar.js?v=20261201a"></script>
+  <script src="veri/gorseller.js?v=20261201a"></script>
+  <script src="veri/gorevler.js?v=20261201a"></script>
+  <script src="veri/rehber.js?v=20261201a"></script>
+  <script src="js/app.js?v=20261201a"></script>
 </body>
 </html>
