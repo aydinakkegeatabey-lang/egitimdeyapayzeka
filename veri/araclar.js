@@ -202,8 +202,7 @@ window.ARACLAR = [
       "notebooklm",
       "gemini notebook"
     ],
-    "kontrol": "2026-11",
-    "vitrin": true
+    "kontrol": "2026-11"
   },
   {
     "id": "deepseek",
@@ -231,8 +230,7 @@ window.ARACLAR = [
       "cozum",
       "sohbet"
     ],
-    "kontrol": "2026-11",
-    "vitrin": true
+    "kontrol": "2026-11"
   },
   {
     "id": "lechat",
@@ -657,8 +655,7 @@ window.ARACLAR = [
       "ucretsiz kredi",
       "animasyon"
     ],
-    "kontrol": "2026-11",
-    "vitrin": true
+    "kontrol": "2026-11"
   },
   {
     "id": "luma",
@@ -1093,8 +1090,7 @@ window.ARACLAR = [
       "canli",
       "isinma"
     ],
-    "kontrol": "2026-11",
-    "vitrin": true
+    "kontrol": "2026-11"
   },
   {
     "id": "eduaide",
@@ -1330,8 +1326,7 @@ window.ARACLAR = [
       "olcme",
       "rapor"
     ],
-    "kontrol": "2026-11",
-    "vitrin": true
+    "kontrol": "2026-11"
   },
   {
     "id": "mentimeter",

@@ -1,0 +1,7 @@
+# Vercel yayınına girmeyen dosyalar (yalnızca bu bilgisayarda kullanılır)
+test/
+yedek/
+.claude/
+yerel-sunucu.js
+Paneli-ac.bat
+OKU-BENI.txt

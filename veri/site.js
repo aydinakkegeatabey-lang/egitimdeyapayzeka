@@ -25,15 +25,40 @@ window.SITE = {
     "12."
   ],
   "menu": [
-    { "id": "gorev", "ad": "Görevler", "adres": "#/", "durum": "acik" },
-    { "id": "araclar", "ad": "Araçlar", "adres": "#/araclar", "durum": "acik" },
-    { "id": "prompt", "ad": "Prompt Atölyesi", "adres": "#/prompt", "durum": "acik" },
-    { "id": "guvenli", "ad": "Güvenli Kullanım", "adres": "#/guvenli", "durum": "acik" },
-    { "id": "baslangic", "ad": "Yeni Başlayanlar", "adres": "#/baslangic", "durum": "acik" }
+    {
+      "id": "gorev",
+      "ad": "Görevler",
+      "adres": "#/",
+      "durum": "acik"
+    },
+    {
+      "id": "araclar",
+      "ad": "Araçlar",
+      "adres": "#/araclar",
+      "durum": "acik"
+    },
+    {
+      "id": "prompt",
+      "ad": "Prompt Atölyesi",
+      "adres": "#/prompt",
+      "durum": "acik"
+    },
+    {
+      "id": "guvenli",
+      "ad": "Güvenli Kullanım",
+      "adres": "#/guvenli",
+      "durum": "acik"
+    },
+    {
+      "id": "baslangic",
+      "ad": "Yeni Başlayanlar",
+      "adres": "#/baslangic",
+      "durum": "acik"
+    }
   ],
   "gorunum": {
-    "aiArkaplan": "acik",
-    "aiYogunluk": "normal",
+    "aiArkaplan": "kapali",
+    "aiYogunluk": "yogun",
     "camEfekt": "acik",
     "ustMenu": "acik",
     "altBilgi": "acik",
@@ -44,25 +69,37 @@ window.SITE = {
   "anasayfa": {
     "sira": [
       "defter",
-      "serit",
+      "vitrin",
       "gorevler",
       "aliskanliklar"
     ],
     "defterAcik": "acik",
     "ustEtiketAcik": "acik",
     "ustEtiket": "",
-    "baslik": "Bugün ne hazırlıyorsun?",
+    "baslik": "Hangi Yapay Zeka Aracını Arıyosun?",
     "giris": "Yapacağın işi seç. Hangi yapay zekâyı açacağını, ne yazacağını ve neyi kontrol edeceğini adım adım gösterelim.",
     "aramaAcik": "acik",
     "aramaYerTutucu": "Araç ya da iş ara: sınav, şarkı, Gemini…",
     "aramaDugme": "Ara",
+    "vitrin": {
+      "acik": true,
+      "etiket": "Vitrin & Yeni Araçlar",
+      "mod": "secili",
+      "adet": 10,
+      "araclar": [
+        "perplexity",
+        "notebooklm",
+        "napkin",
+        "elevenlabs"
+      ]
+    },
+    "kapak": {
+      "gorsel": "",
+      "perde": 55,
+      "odak": "center",
+      "yazi": "koyu"
+    },
     "sayilarAcik": "acik",
-    "slaytAcik": "kapali",
-    "slaytEtiket": "ÖNE ÇIKAN ARAÇ",
-    "slaytKutuBaslik": "✦ Sınıfta ne işe yarar?",
-    "slaytBaglantiYazi": "Rehberi ve promptu aç",
-    "seritAcik": "acik",
-    "seritEtiket": "Vitrin & Yeni Araçlar",
     "gorevlerAcik": "acik",
     "gorevlerBaslik": "Yapacağın işi seç",
     "gorevlerBaglantiAcik": "acik",
@@ -140,12 +177,42 @@ window.SITE = {
     }
   },
   "kategoriler": {
-    "metin": { "ad": "Metin", "baslik": "Metin ve sohbet", "aciklama": "Soru sor, plan yaz, soru hazırla, belge özetle." },
-    "gorsel": { "ad": "Görsel", "baslik": "Görsel üretim", "aciklama": "Anlattığın sahneyi resme dönüştür." },
-    "video": { "ad": "Video", "baslik": "Video üretim", "aciklama": "Metinden ya da görselden kısa video oluştur." },
-    "ses": { "ad": "Ses", "baslik": "Ses ve müzik", "aciklama": "Metni seslendir, ders şarkısı üret." },
-    "egitim": { "ad": "Öğretmene özel", "baslik": "Öğretmenler için yapılmış araçlar", "aciklama": "Doğrudan sınıf işleri için tasarlandı." },
-    "web20": { "ad": "Web 2.0", "baslik": "Web 2.0 araçları", "aciklama": "Yarışma, anket, kavram haritası ve sınıf yönetimi." }
+    "metin": {
+      "ad": "Metin",
+      "baslik": "Metin ve sohbet",
+      "aciklama": "Soru sor, plan yaz, soru hazırla, belge özetle.",
+      "renk": "#1f5fa8"
+    },
+    "gorsel": {
+      "ad": "Görsel",
+      "baslik": "Görsel üretim",
+      "aciklama": "Anlattığın sahneyi resme dönüştür.",
+      "renk": "#b0541f"
+    },
+    "video": {
+      "ad": "Video",
+      "baslik": "Video üretim",
+      "aciklama": "Metinden ya da görselden kısa video oluştur.",
+      "renk": "#76398a"
+    },
+    "ses": {
+      "ad": "Ses",
+      "baslik": "Ses ve müzik",
+      "aciklama": "Metni seslendir, ders şarkısı üret.",
+      "renk": "#11796a"
+    },
+    "egitim": {
+      "ad": "Öğretmene özel",
+      "baslik": "Öğretmenler için yapılmış araçlar",
+      "aciklama": "Doğrudan sınıf işleri için tasarlandı.",
+      "renk": "#8a6414"
+    },
+    "web20": {
+      "ad": "Web 2.0",
+      "baslik": "Web 2.0 araçları",
+      "aciklama": "Yarışma, anket, kavram haritası ve sınıf yönetimi.",
+      "renk": "#475a6b"
+    }
   },
   "ucretler": {
     "ucretsiz": "Ücretsiz",

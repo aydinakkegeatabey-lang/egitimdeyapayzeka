@@ -3,7 +3,9 @@
    renkler sitedeki renklerle aynı olur.
 
    Ayrıca veri/site.js içinde tanımlı her kategori için renk kuralı üretir;
-   panelden yeni bir kategori eklediğinde CSS dosyasına dokunmak gerekmez. */
+   panelden yeni bir kategori eklediğinde CSS dosyasına dokunmak gerekmez.
+   Site yalnızca yayımlanmış veri/*.js dosyalarını gösterir; tarayıcıda
+   saklanan taslaklar burada uygulanmaz. */
 (function () {
   'use strict';
 
@@ -40,9 +42,13 @@
     kok.style.colorScheme = T.semasi === 'koyu' ? 'dark' : 'light';
   };
 
-  /* Kategori renk kuralları. site.css içinde altı kategori için hazır kural var;
-     burada tüm kategoriler için yeniden üretiyoruz ki sonradan eklenenler de
-     renkli görünsün. */
+  /* Kategori renk kuralları. Her kategorinin rengi veri/site.js içindeki
+     kategoriler[id].renk alanında durur; burada tüm kategoriler için
+     --k-<id> değişkeni ile .r-<id> (zemin) ve .y-<id> (yazı) kuralları
+     üretilir ki panelden sonradan eklenenler de renkli görünsün.
+     Kategoride renk yoksa temanın k-<id> rengi, o da yoksa --soluk kullanılır.
+     !important, temaUygula'nın satır içi yazdığı eski k-* renklerinin
+     kategori renginin önüne geçmemesi içindir. */
   window.kategoriRenkleri = function (kategoriler) {
     var kutu = document.getElementById('kategori-renkleri');
     if (!kutu) {
@@ -50,87 +56,20 @@
       kutu.id = 'kategori-renkleri';
       document.head.appendChild(kutu);
     }
-    kutu.textContent = Object.keys(kategoriler || {}).filter(function (k) {
+    kategoriler = kategoriler || {};
+    var degiskenler = [];
+    var kurallar = [];
+    Object.keys(kategoriler).filter(function (k) {
       return /^[a-z0-9][a-z0-9-]*$/.test(k);
-    }).map(function (k) {
-      return '.r-' + k + '{background:var(--k-' + k + ',var(--soluk));}' +
-        '.y-' + k + '{color:var(--k-' + k + ',var(--soluk));}';
-    }).join('\n');
+    }).forEach(function (k) {
+      var renk = temizRenk((kategoriler[k] || {}).renk);
+      if (renk) degiskenler.push('--k-' + k + ':' + renk + ' !important;');
+      kurallar.push('.r-' + k + '{background:var(--k-' + k + ',var(--soluk));}' +
+        '.y-' + k + '{color:var(--k-' + k + ',var(--soluk));}');
+    });
+    kutu.textContent = (degiskenler.length ? ':root{' + degiskenler.join('') + '}\n' : '') + kurallar.join('\n');
   };
 
-  var senkronCalisiyor = false;
-  function tarayiciVerisiniSunucuyaAktar(paket) {
-    if (senkronCalisiyor || !paket || !paket.veri || typeof fetch !== 'function') return;
-    senkronCalisiyor = true;
-    var adresler = [
-      'http://localhost:8731/api/veri-senkron',
-      'http://127.0.0.1:8731/api/veri-senkron',
-      'api/veri-senkron'
-    ];
-    var govde = JSON.stringify({ _anahtar: 'yerel', veri: paket.veri });
-    function dene(i) {
-      if (i >= adresler.length) {
-        senkronCalisiyor = false;
-        return;
-      }
-      fetch(adresler[i], {
-        method: 'POST',
-        headers: { 'content-type': 'text/plain;charset=UTF-8' },
-        body: govde
-      }).then(function (c) {
-        return c.json();
-      }).then(function (v) {
-        if (v && v.tamam) {
-          senkronCalisiyor = false;
-          try {
-            paket.sunucuyaYazildi = Date.now();
-            localStorage.setItem('rehber-canli-veri', JSON.stringify(paket));
-          } catch (e) { /* yok say */ }
-          return;
-        }
-        dene(i + 1);
-      }).catch(function () {
-        dene(i + 1);
-      });
-    }
-    dene(0);
-  }
-
-  window.canliVeriUygula = function () {
-    try {
-      var ham = localStorage.getItem('rehber-canli-veri');
-      if (!ham) return;
-      var paket = JSON.parse(ham);
-      if (!paket || !paket.veri) return;
-      if (paket.sunucuyaYazildi && (Date.now() - Number(paket.sunucuyaYazildi) > 180000)) {
-        localStorage.removeItem('rehber-canli-veri');
-        return;
-      }
-      var ESLE = {
-        site: 'SITE',
-        araclar: 'ARACLAR',
-        gorseller: 'GORSELLER',
-        gorevler: 'GOREVLER',
-        rehber: 'REHBER',
-        tema: 'TEMA',
-        yonetici: 'YONETICI'
-      };
-      Object.keys(paket.veri).forEach(function (k) {
-        if (ESLE[k] && paket.veri[k] !== undefined) {
-          window[ESLE[k]] = paket.veri[k];
-        }
-      });
-      if (window.SITE) {
-        if (!window.SITE.logo) window.SITE.logo = 'assets/ikon.svg';
-        if (!window.SITE.paylasimGorsel) window.SITE.paylasimGorsel = 'assets/og-banner.png';
-      }
-      if (!paket.sunucuyaYazildi) {
-        tarayiciVerisiniSunucuyaAktar(paket);
-      }
-    } catch (e) { /* yok say */ }
-  };
-
-  window.canliVeriUygula();
   window.temaUygula(window.TEMA);
   if (window.SITE) window.kategoriRenkleri(window.SITE.kategoriler);
 })();

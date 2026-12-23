@@ -1,114 +1,82 @@
 ÖĞRETMENİN YAPAY ZEKÂ REHBERİ
 =============================
 
-Bu klasör sitenin tamamıdır. Kurulum gerekmez.
+Site: https://www.egitimdeyapayzeka.tr
+Panel: https://www.egitimdeyapayzeka.tr/yonetim.html
 
 
-SİTEYİ AÇMAK
-------------
-index.html dosyasına çift tıkla. Hepsi bu.
+SİTEYİ GÜNCELLEMEK
+------------------
+Paneli yukarıdaki adresten aç; telefondan da çalışır.
+
+  1. Panel şifrenle giriş yap.
+  2. Değişikliğini yap (araç ekle, vitrini değiştir, kapak görseli yükle…).
+  3. Sağ üstteki "Yayınla" düğmesine bas.
+
+Panel değişikliği GitHub'a kaydeder; Vercel siteyi yaklaşık bir dakikada
+yeniden yayınlar. Panel "Yayında" yazınca herkes yeni hâli görür.
+
+Yayınlamadan sayfayı kapatırsan değişikliklerin kaybolmaz: aynı tarayıcıda
+paneli tekrar açınca "Yayınlanmamış değişikliklerin var" diye sorar.
 
 
-YÖNETİM PANELİNİ AÇMAK
-----------------------
-Paneli-ac.bat dosyasına çift tıkla.
-
-  · Siyah bir pencere açılır (sunucu). O pencereyi kapatma.
-  · Tarayıcıda panel açılır.
-  · Kullanıcı adı: atabey
-
-İşin bitince siyah pencereyi kapat.
-
-Node.js kurulu değilse panel yine çalışır: yonetim.html dosyasına çift tıkla.
-Fark şu: sunucu açıkken "Kaydet" dosyaları doğrudan yazar, kapalıyken
-dosyaları indirir ve sen veri klasörüne taşırsın. Sunucu açıkken ayrıca
-görsel yükleyebilirsin.
-
-
-PANELDEN NELER YAPILIR
-----------------------
-  Araçlar           Araç ekle, düzenle, sil, sırasını değiştir, kopyala,
-                    gizle / yayınla
-  Görseller         Logo ve tanıtım görseli yükle / kaldır
-  Görev rehberleri  Ana sayfadaki "Yapacağın işi seç" kutucuklarını ekle,
-                    çıkar, sırala, ikonunu seç, gizle / yayınla
-  Tema ve renkler   Hazır tema seç, her rengi tek tek ayarla, kutucukların
-                    biçimini seç (yuvarlak / altıgen / yumuşak kare)
-  Site ayarları     Site adı, okul adı, site logosu, kategoriler,
-                    ücret etiketleri, panel şifresi
-  Rehber metinleri  Prompt Atölyesi, Güvenli Kullanım, Yeni Başlayanlar
-  Yedek             Her şeyi tek dosyaya indir, gerektiğinde geri yükle
-
-
-GİZLE / YAYINLA
+PANEL BÖLÜMLERİ
 ---------------
-Araç ve görev listelerindeki "Gizle" düğmesi, o kaydı siteden tamamen kaldırır:
-listede, aramada ve görev rehberlerinin araç önerilerinde görünmez. Silmez,
-yalnızca gizler; "Yayınla" dediğinde geri gelir.
-
-Hazırlanmakta olan bir aracı gizli tutup, bittiğinde yayınlayabilirsin.
-
-
-YENİ EKLENENLER ŞERİDİ
-----------------------
-Ana sayfada "Bugün ne hazırlıyorsun?" ile "Yapacağın işi seç" arasında küçük
-bir şerit var. Orada "yeni eklendi" işaretli araçların logoları sırayla
-belirir; tıklayınca o aracın sayfası açılır.
-
-Panelden eklediğin her yeni araç bu şeride kendiliğinden girer. Araç
-düzenleme formundaki "Yeni eklenenler şeridi" alanından çıkarabilir ya da
-başka bir aracı şeride koyabilirsin. Şerit en fazla 10 araç gösterir;
-hiçbiri işaretli değilse şerit hiç görünmez.
+  Başlangıç     Hızlı düğmeler ve "yapılacaklar" (logosu ya da bilgisi
+                eksik araçlar, 6 aydan eski bilgiler)
+  Araçlar       Yeni araç ekle, düzenle, gizle, sil. Yıldız = vitrinde.
+  Kategoriler   Yeni kategori ekle, adını, rengini ve sırasını değiştir.
+                Silerken içindeki araçların nereye taşınacağını sorar.
+  Ana sayfa     Kapak (başlık, giriş yazısı, arka plan görseli ve karartma),
+                kayan vitrin (aç/kapat, araçları seç ve sırala ya da
+                "en yeni araçlar" otomatiği), bölümlerin sırası
+  Görevler      "Yapacağın işi seç" kutucukları, önerilen araçlar, promptlar
+  Görünüm       Site adı, logolar, sponsor logosu, hazır temalar
+  Gelişmiş      Rehber sayfalarının metinleri, menü, küçük ayarlar, yedek
 
 
-ÖNEMLİ: GİRİŞ GERÇEK BİR GÜVENLİK DEĞİLDİR
-------------------------------------------
-Paneldeki kullanıcı adı ve şifre, paneli yanlışlıkla açmayı engelleyen bir
-kilittir. Şifre veri/yonetici.js dosyasında SHA-256 özeti olarak durur;
-site dosyalarını okuyabilen biri bu dosyayı da okur.
+ŞİFRE VE KURULUM
+----------------
+Panel şifresi ve GitHub erişim anahtarı sitede değil, Vercel'in gizli
+ayarlarında durur (Vercel → proje → Settings → Environment Variables):
 
-Bu yüzden siteyi internette yayımlarsan yonetim.html sayfasını ve veri
-klasörünü dışarıya açma. Panel, okulun kendi bilgisayarında kullanılmak
-üzere yapılmıştır.
+  ADMIN_SIFRE    Panel şifresi. Değiştirmek için buradaki değeri değiştir
+                 ve son yayını yeniden başlat (Deployments → Redeploy).
+  GITHUB_TOKEN   GitHub'da aydinakkegeatabey-lang/egitimdeyapayzeka deposu
+                 için yalnızca "Contents: Read and write" yetkili anahtar.
+
+Anahtarın süresi dolarsa panel "GitHub anahtarı geçersiz" der; GitHub'da
+yenisini oluşturup Vercel'deki değeri değiştir.
+
+
+BU BİLGİSAYARDA ÖNİZLEME (isteğe bağlı)
+--------------------------------------
+Paneli-ac.bat dosyasına çift tıklarsan panel bu bilgisayardaki dosyalarla
+açılır (şifre: yerel). Bu yol siteye YAYINLAMAZ; yalnızca denemek içindir.
+Canlı panelden yayın yapıldıysa önce bu klasörü GitHub'dan güncelle
+(git pull), yoksa eski içeriği görürsün.
 
 
 KLASÖRLER
 ---------
   index.html        Site
   yonetim.html      Yönetim paneli
-  Paneli-ac.bat     Sunucuyu başlatır ve paneli açar
-  yerel-sunucu.js   Küçük yerel sunucu (Node.js ile çalışır)
-
-  veri/             Sitenin bütün içeriği
-    site.js         Site adı, okul, kategoriler, ücret etiketleri
+  api/              Panelin kayıt servisi (Vercel'de çalışır)
+  veri/             Sitenin bütün içeriği (panel bu dosyaları yazar)
+    site.js         Site ayarları, kategoriler, vitrin, kapak
     araclar.js      Araç listesi
-    gorseller.js    Hangi araç hangi görseli kullanıyor
+    gorseller.js    Araç logoları ve tanıtım görselleri
     gorevler.js     Görev rehberleri
     rehber.js       Prompt / güvenlik / başlangıç metinleri
     tema.js         Renkler ve yazı tipi
-    yonetici.js     Panel kullanıcı adı ve şifre özeti
-
-  assets/logo/      Araç logoları
-  assets/gorsel/    Araç tanıtım görselleri
-  css/, js/         Görünüm ve motor (panelden değişmez)
-    js/ikonlar.js   Görev kutucuklarının ikonları; yeni ikon buraya eklenir
-  yedek/            Panel her kayıttan önce eski dosyaları buraya kopyalar
-
-
-BİR ŞEY BOZULURSA
------------------
-yedek/ klasöründe tarih-saat adlı klasörler var. İçindeki dosyayı veri/
-klasörüne geri kopyalaman yeterli.
-
-Panelin "Yedek ve aktarma" bölümünden indirdiğin .json dosyasını da aynı
-bölümden geri yükleyebilirsin.
+    surum.js        Son yayının zamanı (panel otomatik yazar)
+  assets/           Logolar, görseller, kapak görselleri
+  css/, js/         Görünüm ve motor
+  test/             Kayıt servisinin testleri (node test/api.test.js)
 
 
 NOT
 ---
 Araç logoları ve tanıtım görselleri araçların kendi sitelerinden alınmıştır;
-markalar sahiplerine aittir. Siteyi okul dışında yayımlayacaksan bu konuyu
-gözden geçir.
-
-Araç ücretleri ve koşulları sık değişir. Panelde her aracın "Bilgi kontrol
-tarihi" alanı var; güncellediğinde orayı da güncelle.
+markalar sahiplerine aittir. Araç ücretleri ve koşulları sık değişir; panel
+6 aydan eski bilgileri "Yapılacaklar" listesinde gösterir.
